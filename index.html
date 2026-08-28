@@ -3,49 +3,288 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Retro Arcade Web</title>
+    <title>Cómputo Métrico de Obras</title>
     <style>
-        body, html {
+        :root {
+            --primary: #2c3e50;
+            --accent: #d35400;
+            --bg: #f4f6f7;
+            --panel: #ffffff;
+            --border: #cccccc;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
             margin: 0;
-            padding: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: #000;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            padding: 20px;
+            background-color: var(--bg);
+            color: #333;
         }
-        canvas {
-            width: 100vw !important;
-            height: 100vh !important;
-            object-fit: contain;
-            image-rendering: pixelated;
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--panel);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
+
+        h1 { color: var(--primary); text-align: center; margin-bottom: 20px; }
+        h2 { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 5px; margin-top: 25px; }
+
+        .section {
+            background: #fafafa;
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        button {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover { background: #e67e22; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+        }
+
+        th { background: var(--primary); color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
     </style>
-    <!-- Librería Nostalgist (Soporte nativo WASM/RetroArch) -->
-    <script src="https://unpkg.com/nostalgist/dist/nostalgist.umd.js"></script>
 </head>
 <body>
 
-    <script>
-        async function launchGame() {
-            try {
-                // Para NES utiliza el núcleo 'fceumm'
-                // Para SNES cambia a 'snes9x'
-                // Para SEGA cambia a 'genesis_plus_gx'
-                await Nostalgist.launch({
-                    core: 'fceumm',
-                    rom: 'https://tomiaa12.github.io/nesRoms/nes/543.nes',
-                });
-            } catch (error) {
-                console.error("Error iniciando el emulador:", error);
-            }
+<div class="container">
+    <h1>Cálculo de Materiales de Obra</h1>
+    
+    <!-- CIMIENTOS -->
+    <h2>1. Cimientos</h2>
+    <div class="section grid">
+        <div>
+            <label for="tipo-cimiento">Tipo de Cimiento</label>
+            <select id="tipo-cimiento">
+                <option value="ninguno">-- Ninguno --</option>
+                <option value="platea">Platea de Hormigón Armado</option>
+                <option value="pilotines">Pilotines (Por unidad)</option>
+                <option value="bases">Bases Aisladas</option>
+            </select>
+        </div>
+        <div>
+            <label for="dim-cimiento-1">Dimensión A (Superficie m² / Cantidad u)</label>
+            <input type="number" id="dim-cimiento-1" value="0" step="0.1">
+        </div>
+        <div>
+            <label for="dim-cimiento-2">Espesor / Profundidad (m)</label>
+            <input type="number" id="dim-cimiento-2" value="0.10" step="0.01">
+        </div>
+    </div>
+
+    <!-- PAREDES -->
+    <h2>2. Paredes</h2>
+    <div class="section grid">
+        <div>
+            <label for="sistema-pared">Sistema Constructivo</label>
+            <select id="sistema-pared">
+                <option value="ninguno">-- Ninguno --</option>
+                <option value="ceramico">Húmedo: Ladrillo Cerámico Hueco</option>
+                <option value="bloque-hormigon">Húmedo: Bloque de Hormigón</option>
+                <option value="steel-frame">Seco: Steel Frame</option>
+            </select>
+        </div>
+        <div>
+            <label for="superficie-pared">Superficie Total de Muros (m²)</label>
+            <input type="number" id="superficie-pared" value="0" step="0.1">
+        </div>
+        <div>
+            <label for="terminacion-pared">Terminación / Aislante</label>
+            <select id="terminacion-pared">
+                <option value="ninguno">Sin terminación adicional</option>
+                <option value="revoques">Revoque Grueso + Fino + Pintura</option>
+                <option value="aislante-seco">Aislante Térmico (Steel Frame)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- CUBIERTA -->
+    <h2>3. Cubierta</h2>
+    <div class="section grid">
+        <div>
+            <label for="tipo-cubierta">Tipo de Techo</label>
+            <select id="tipo-cubierta">
+                <option value="ninguno">-- Ninguno --</option>
+                <option value="losa-vigueta">Losa Vigueta y Ladrillo Sapo</option>
+                <option value="hormigon-armado">Losa Hormigón Armado</option>
+                <option value="chapa">Techo de Chapa</option>
+                <option value="teja">Techo de Tejas</option>
+            </select>
+        </div>
+        <div>
+            <label for="estructura-cubierta">Estructura portante</label>
+            <select id="estructura-cubierta">
+                <option value="ninguna">No aplica (Losa)</option>
+                <option value="perfil-c">Perfil Normal / Perfil C</option>
+                <option value="madera">Tirantes de Madera</option>
+            </select>
+        </div>
+        <div>
+            <label for="superficie-cubierta">Superficie Techo (m²)</label>
+            <input type="number" id="superficie-cubierta" value="0" step="0.1">
+        </div>
+    </div>
+
+    <button type="button" onclick="calcularObra()">Calcular Materiales</button>
+
+    <h2>Cómputo General de Insumos</h2>
+    <div id="resultado-tabla"></div>
+</div>
+
+<script>
+function calcularObra() {
+    let materiales = {};
+
+    function sumarMaterial(nombre, cantidad, unidad) {
+        if (!materiales[nombre]) {
+            materiales[nombre] = { cantidad: 0, unidad: unidad };
+        }
+        materiales[nombre].cantidad += cantidad;
+    }
+
+    // --- 1. CIMIENTOS ---
+    const tipoCimiento = document.getElementById('tipo-cimiento').value;
+    const dimC1 = parseFloat(document.getElementById('dim-cimiento-1').value) || 0;
+    const dimC2 = parseFloat(document.getElementById('dim-cimiento-2').value) || 0;
+
+    if (tipoCimiento === 'platea' && dimC1 > 0) {
+        let vol = dimC1 * dimC2 * 1.10; // +10% desperdicio
+        sumarMaterial('Cemento (50kg)', Math.ceil(vol * 7.5), 'bolsas');
+        sumarMaterial('Arena Gruesa', (vol * 0.65).toFixed(2), 'm³');
+        sumarMaterial('Piedra Partida', (vol * 0.65).toFixed(2), 'm³');
+        sumarMaterial('Malla Electrosoldada Ø6', Math.ceil(dimC1 / 10), 'paneles');
+    } else if (tipoCimiento === 'pilotines' && dimC1 > 0) {
+        let vol = dimC1 * (Math.PI * Math.pow(0.15, 2) * dimC2) * 1.10; // Ø30cm
+        sumarMaterial('Cemento (50kg)', Math.ceil(vol * 7.5), 'bolsas');
+        sumarMaterial('Arena Gruesa', (vol * 0.65).toFixed(2), 'm³');
+        sumarMaterial('Piedra Partida', (vol * 0.65).toFixed(2), 'm³');
+        sumarMaterial('Hierro Ø10', Math.ceil(dimC1 * dimC2 * 4 / 12), 'barras 12m');
+    }
+
+    // --- 2. PAREDES ---
+    const sistemaPared = document.getElementById('sistema-pared').value;
+    const supPared = parseFloat(document.getElementById('superficie-pared').value) || 0;
+    const termPared = document.getElementById('terminacion-pared').value;
+
+    if (supPared > 0) {
+        if (sistemaPared === 'ceramico') {
+            sumarMaterial('Ladrillo Cerámico 12x18x33', Math.ceil(supPared * 13), 'unidades');
+            sumarMaterial('Cemento (50kg)', Math.ceil(supPared * 0.3), 'bolsas');
+            sumarMaterial('Cal (25kg)', Math.ceil(supPared * 0.6), 'bolsas');
+            sumarMaterial('Arena', (supPared * 0.05).toFixed(2), 'm³');
+        } else if (sistemaPared === 'bloque-hormigon') {
+            sumarMaterial('Bloque Hormigón 19x19x39', Math.ceil(supPared * 12.5), 'unidades');
+            sumarMaterial('Cemento (50kg)', Math.ceil(supPared * 0.4), 'bolsas');
+            sumarMaterial('Arena', (supPared * 0.06).toFixed(2), 'm³');
+        } else if (sistemaPared === 'steel-frame') {
+            sumarMaterial('Perfil PGC 100x0.9', Math.ceil(supPared * 1.2), 'barras 6m');
+            sumarMaterial('Perfil PGU 100x0.9', Math.ceil(supPared * 0.5), 'barras 6m');
+            sumarMaterial('Placa OSB 11.1mm', Math.ceil(supPared / 2.88), 'placas');
+            sumarMaterial('Placa Yeso 12.5mm', Math.ceil(supPared / 2.88), 'placas');
         }
 
-        // Se ejecuta automáticamente al cargar el DOM
-        window.addEventListener('DOMContentLoaded', launchGame);
-    </script>
+        if (termPared === 'revoques') {
+            sumarMaterial('Cemento (50kg)', Math.ceil(supPared * 0.25), 'bolsas');
+            sumarMaterial('Cal (25kg)', Math.ceil(supPared * 0.5), 'bolsas');
+            sumarMaterial('Arena Fina', (supPared * 0.04).toFixed(2), 'm³');
+            sumarMaterial('Pintura Látex Exterior', (supPared / 4).toFixed(1), 'litros');
+        } else if (termPared === 'aislante-seco') {
+            sumarMaterial('Lana de Vidrio / EPS 50mm', Math.ceil(supPared * 1.05), 'm²');
+        }
+    }
+
+    // --- 3. CUBIERTA ---
+    const tipoCubierta = document.getElementById('tipo-cubierta').value;
+    const estrCubierta = document.getElementById('estructura-cubierta').value;
+    const supCubierta = parseFloat(document.getElementById('superficie-cubierta').value) || 0;
+
+    if (supCubierta > 0) {
+        if (tipoCubierta === 'losa-vigueta') {
+            sumarMaterial('Viguetas Pretensadas', Math.ceil(supCubierta * 2), 'm lineales');
+            sumarMaterial('Ladrillo Sapo (Telgopor/Cerámico)', Math.ceil(supCubierta * 5), 'unidades');
+            sumarMaterial('Malla Ø4 (15x15)', Math.ceil(supCubierta / 10), 'paneles');
+            sumarMaterial('Cemento (50kg) para capa compresión', Math.ceil(supCubierta * 0.4), 'bolsas');
+        } else if (tipoCubierta === 'chapa') {
+            sumarMaterial('Chapa C25 Acanalada/Trapezoidal', Math.ceil(supCubierta * 1.15), 'm²');
+            sumarMaterial('Tornillos Autoperforantes', Math.ceil(supCubierta * 6), 'unidades');
+        } else if (tipoCubierta === 'teja') {
+            sumarMaterial('Tejas (Francesa/Colonial)', Math.ceil(supCubierta * 15), 'unidades');
+            sumarMaterial('Membrana Hidrófuga', Math.ceil(supCubierta * 1.1), 'm²');
+        }
+
+        if (estrCubierta === 'perfil-c') {
+            sumarMaterial('Perfil C 80x40x15x2mm', Math.ceil(supCubierta * 0.35), 'barras 6m');
+        } else if (estrCubierta === 'madera') {
+            sumarMaterial('Tirantes Madera 2"x6"', Math.ceil(supCubierta * 2.2), 'm lineales');
+        }
+    }
+
+    // Renderizar Resultados
+    let html = '<table><thead><tr><th>Material</th><th>Cantidad</th><th>Unidad</th></tr></thead><tbody>';
+    let tieneDatos = false;
+
+    for (let mat in materiales) {
+        tieneDatos = true;
+        html += `<tr><td>${mat}</td><td>${materiales[mat].cantidad}</td><td>${materiales[mat].unidad}</td></tr>`;
+    }
+
+    html += '</tbody></table>';
+
+    if (!tieneDatos) {
+        html = '<p>No se ingresaron superficies o tipos de obra válidos.</p>';
+    }
+
+    document.getElementById('resultado-tabla').innerHTML = html;
+}
+</script>
 
 </body>
 </html>
